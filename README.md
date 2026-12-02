@@ -1,14 +1,30 @@
-# {{description}}
+# Create and generate sitemaps with ease
 
-[![Latest version](https://img.shields.io/github/v/release/{{owner}}/{{repository}}?style=flat-square)](https://github.com/{{owner}}/{{repository}}/releases)
-[![Tests](https://img.shields.io/github/actions/workflow/status/{{owner}}/{{repository}}/ci.yml?branch=main&style=flat-square)](https://github.com/{{owner}}/{{repository}}/actions/workflows/ci.yml)
-[![Go Reference](https://pkg.go.dev/badge/github.com/{{owner}}/{{repository}}.svg)](https://pkg.go.dev/github.com/{{owner}}/{{repository}})
+[![Latest version](https://img.shields.io/github/v/release/spatie/laravel-sitemap-go?style=flat-square)](https://github.com/spatie/laravel-sitemap-go/releases)
+[![Tests](https://img.shields.io/github/actions/workflow/status/spatie/laravel-sitemap-go/ci.yml?branch=main&style=flat-square)](https://github.com/spatie/laravel-sitemap-go/actions/workflows/ci.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/spatie/laravel-sitemap-go.svg)](https://pkg.go.dev/github.com/spatie/laravel-sitemap-go)
 
-{{description}}
+This package can generate a sitemap without you having to add URLs to it manually. This works by crawling your entire site.
+
+```go
+generator := sitemap.NewGenerator("https://example.com")
+err := generator.WriteToFile(ctx, "public/sitemap.xml")
+```
+
+You can also create your sitemap manually:
+
+```go
+document := sitemap.NewSitemap("https://example.com").
+    AddURLs("/home", "/contact").
+    Add(sitemap.NewURL("/blog").SetChangeFrequency(sitemap.Daily))
+err := document.WriteToFile(ctx, "public/sitemap.xml")
+```
+
+Generate a sitemap and then add more links to it, attach images, videos, news and language alternates, or add your own models through the `Sitemapable` interface. Large sitemaps can be split by URL count or grouped by section with an optional sitemap index.
 
 ## Support us
 
-[<img src="https://spatie.be/github-ad-image/{{repository}}.jpg" alt="Support Spatie's open source work" width="419px" />](https://spatie.be/github-ad-click/{{repository}})
+[<img src="https://spatie.be/github-ad-image/laravel-sitemap-go.jpg" alt="Support Spatie's open source work" width="419px" />](https://spatie.be/github-ad-click/laravel-sitemap-go)
 
 We invest a lot of resources into creating [best in class open source packages](https://spatie.be/open-source). You can support us by [buying one of our paid products](https://spatie.be/open-source/support-us).
 
@@ -16,25 +32,23 @@ We highly appreciate you sending us a postcard from your hometown, mentioning wh
 
 ## Installation
 
-Requires Go 1.27 or newer. After the first release:
+Requires Go 1.27 or newer:
 
 ```sh
-go get github.com/{{owner}}/{{repository}}@v0.1.0
+go get github.com/spatie/laravel-sitemap-go@v0.1.0
 ```
 
-During development, use `go work init . ../{{repository}}` from a neighboring application instead of committing a local `replace` directive.
-
-Install the package explicitly in `bootstrap/app.go`:
+Manual constructors and crawls work without booting Laravel. For application-scoped defaults and Laravel's test clock, install the package explicitly in `bootstrap/app.go`:
 
 ```go
 import (
-    "github.com/{{owner}}/{{repository}}"
+    "github.com/spatie/laravel-sitemap-go"
     laravel "go.laravel.com"
 )
 
 func Options() laravel.Options {
     return laravel.Options{
-        Packages: []laravel.Package{ {{package_name}}.New() },
+        Packages: []laravel.Package{sitemap.New()},
     }
 }
 ```
@@ -44,12 +58,18 @@ This package requires Laravel Go `go.laravel.com v0.1.0`.
 ## Usage
 
 ```go
-message := {{package_name}}.From(r).Message
+func Sitemap(r *web.Request) *web.Response {
+    return sitemap.From(r).Sitemap().AddURLs("/home", "/contact").Response()
+}
 ```
 
-`r` is the handler's `*web.Request`. From a job or listener, pass its `context.Context` instead. The service defaults to `Hello from Spatie!`. Set `{{env_prefix}}_MESSAGE` or pass a callback to `New(func(cfg *{{package_name}}.Config) { cfg.Message = "Custom message" })`. Explicit callbacks run after environment defaults. Set `cfg.Service` to supply a service instance instead of creating one from `cfg.Message`.
+The examples import `github.com/spatie/laravel-sitemap-go` as `sitemap`. `ctx` is a `context.Context`. In Laravel handlers, pass the request instead. Each service call creates a fresh document or generator. Configuration callbacks override environment defaults.
 
-See the [documentation](https://spatie.be/docs/{{repository}}/v1/introduction).
+Crawler profiles, HTTP clients, JavaScript renderers, output renderers and storage adapters are replaceable. Models implement `ToSitemapTags() []*sitemap.URL`. The package defines no fixed model or job class. Laravel Go controls file visibility through the disk or bucket policy rather than PHP's per-file boolean.
+
+XML text is escaped and invalid XML characters, unsafe option names and missing video locations return errors. Documents render before file writes begin, but filesystem failures can still leave partial output. Crawls honor context cancellation and robots rules by default. Only crawl sites you are authorized to access, as configured HTTP clients and browser renderers may reach private networks.
+
+See the [documentation](https://spatie.be/docs/laravel-sitemap-go/v1/introduction).
 
 ## Testing
 
@@ -72,7 +92,7 @@ Please review [our security policy](SECURITY.md) on how to report security vulne
 ## Credits
 
 - [Freek Van der Herten](https://github.com/freekmurze)
-- [All Contributors](https://github.com/{{owner}}/{{repository}}/graphs/contributors)
+- [All Contributors](https://github.com/spatie/laravel-sitemap-go/graphs/contributors)
 
 ## License
 
