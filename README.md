@@ -7,17 +7,20 @@
 This package can generate a sitemap without you having to add URLs to it manually. This works by crawling your entire site.
 
 ```go
-generator := sitemap.NewGenerator("https://example.com")
-err := generator.WriteToFile(ctx, "public/sitemap.xml")
+func generateSitemap(ctx context.Context) error {
+    return sitemap.NewGenerator("https://example.com").WriteToFile(ctx, "public/sitemap.xml")
+}
 ```
 
 You can also create your sitemap manually:
 
 ```go
-document := sitemap.NewSitemap("https://example.com").
-    AddURLs("/home", "/contact").
-    Add(sitemap.NewURL("/blog").SetChangeFrequency(sitemap.Daily))
-err := document.WriteToFile(ctx, "public/sitemap.xml")
+func writeSitemap(ctx context.Context) error {
+    return sitemap.NewSitemap("https://example.com").
+        AddURLs("/home", "/contact").
+        Add(sitemap.NewURL("/blog").SetChangeFrequency(sitemap.Daily)).
+        WriteToFile(ctx, "public/sitemap.xml")
+}
 ```
 
 Generate a sitemap and then add more links to it, attach images, videos, news and language alternates, or add your own models through the `Sitemapable` interface. Large sitemaps can be split by URL count or grouped by section with an optional sitemap index.
