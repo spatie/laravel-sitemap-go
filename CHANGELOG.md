@@ -2,6 +2,10 @@
 
 All notable changes will be documented here.
 
+## v0.1.2
+
+- Update Crawler Go to v0.1.2, including its configurable one-call `Crawl` API.
+
 ## v0.1.1
 
 - Update Crawler Go to preserve unconfigured query strings and include `www` when subdomains are enabled.

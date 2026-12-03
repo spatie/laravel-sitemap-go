@@ -3,7 +3,7 @@ module github.com/spatie/laravel-sitemap-go
 go 1.27
 
 require (
-	github.com/spatie/crawler-go v0.1.1
+	github.com/spatie/crawler-go v0.1.2
 	go.laravel.com v0.1.0
 )
 

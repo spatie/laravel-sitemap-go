@@ -53,8 +53,8 @@ github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec h1:W09IVJc94
 github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec/go.mod h1:qqbHyh8v60DhA7CoWK5oRCqLrMHRGoxYCSS9EjAz6Eo=
 github.com/rs/cors v1.11.1 h1:eU3gRzXLRK57F5rKMGMZURNdIG4EoAmX8k94r9wXWHA=
 github.com/rs/cors v1.11.1/go.mod h1:XyqrcTp5zjWr1wsJ8PIRZssZ8b/WMcMf71DJnit4EMU=
-github.com/spatie/crawler-go v0.1.1 h1:xyln7HPA0AR5q+reBJDlwFCGs5NpUmmpAYrDLpOz5oU=
-github.com/spatie/crawler-go v0.1.1/go.mod h1:sUwkorAeLRpmAOq5pVolV+RSmBEtaHVViD0gqcR45dM=
+github.com/spatie/crawler-go v0.1.2 h1:lkt/Ai1M1Mcwxap70d3y1edpS+e4Pe4ou7wdfRxbb48=
+github.com/spatie/crawler-go v0.1.2/go.mod h1:sUwkorAeLRpmAOq5pVolV+RSmBEtaHVViD0gqcR45dM=
 github.com/spatie/robots-txt-go v0.1.0 h1:0hcJfKXzzmsUkz65R0PLb98KlnkttGKK1d5HSIEDfcA=
 github.com/spatie/robots-txt-go v0.1.0/go.mod h1:4aiHrVBlGjbjUBRH3zdNw67j3jnSdze6haO4zkBCJMg=
 github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWDWE=
