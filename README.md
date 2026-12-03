@@ -35,7 +35,7 @@ We highly appreciate you sending us a postcard from your hometown, mentioning wh
 Requires Go 1.27 or newer:
 
 ```sh
-go get github.com/spatie/laravel-sitemap-go@v0.1.0
+go get github.com/spatie/laravel-sitemap-go@v0.1.1
 ```
 
 Manual constructors and crawls work without booting Laravel. For application-scoped defaults and Laravel's test clock, install the package explicitly in `bootstrap/app.go`:
@@ -68,6 +68,8 @@ The examples import `github.com/spatie/laravel-sitemap-go` as `sitemap`. `ctx` i
 Crawler profiles, HTTP clients, JavaScript renderers, output renderers and storage adapters are replaceable. Models implement `ToSitemapTags() []*sitemap.URL`. The package defines no fixed model or job class. Laravel Go controls file visibility through the disk or bucket policy rather than PHP's per-file boolean.
 
 XML text is escaped and invalid XML characters, unsafe option names and missing video locations return errors. Documents render before file writes begin, but filesystem failures can still leave partial output. Crawls honor context cancellation and robots rules by default. Only crawl sites you are authorized to access, as configured HTTP clients and browser renderers may reach private networks.
+
+Crawler requests preserve query encoding and order unless you configure query defaults. When including subdomains through a custom crawl profile, `www` is included too.
 
 See the [documentation](https://spatie.be/docs/laravel-sitemap-go/v1/introduction).
 

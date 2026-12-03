@@ -19,6 +19,8 @@ Import `github.com/spatie/crawler-go` as `crawler`. Callbacks receive the crawle
 
 In Laravel applications, set `sitemap.Config.ConfigureCrawler` in your package registration callback for application-wide defaults. Generator defaults are applied first, followed by application configuration and then per-generator `ConfigureCrawler` callbacks. `ShouldCrawl` is combined with the resulting profile.
 
+Requests preserve the original query encoding and key order unless `cfg.QueryParameters` is configured. Query defaults re-encode the full query, which can invalidate signed URLs. An `InternalURLs` profile with `IncludeSubdomains: true` includes `www` along with other subdomains.
+
 ## Limiting the amount of pages crawled
 
 You can limit the amount of pages crawled by calling `SetMaximumCrawlCount`:

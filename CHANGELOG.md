@@ -2,6 +2,10 @@
 
 All notable changes will be documented here.
 
+## v0.1.1
+
+- Update Crawler Go to preserve unconfigured query strings and include `www` when subdomains are enabled.
+
 ## v0.1.0 - 2026-12-03
 
 - Initial Go port of Laravel Sitemap with crawler-backed generation, editable URL tags and sitemap indexes
