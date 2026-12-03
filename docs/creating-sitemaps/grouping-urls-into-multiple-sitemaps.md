@@ -30,7 +30,7 @@ generator := sitemap.NewGenerator("https://example.com").
 err := generator.WriteGroupedToFile(ctx, determinePath)
 ```
 
-Files inside the public directory retain their path below that directory in the index. Files outside it are referenced by basename. Group output paths must come from your application, not untrusted URL text.
+Files inside the public directory retain their path below that directory in the index. Files outside it are referenced by basename.
 
 ## Combining with a maximum number of tags
 
@@ -40,5 +40,3 @@ When you combine grouping with `MaxTagsPerSitemap`, a group that exceeds the lim
 err := generator.MaxTagsPerSitemap(20000).
     WriteGroupedToFile(ctx, determinePath)
 ```
-
-Output collisions between groups, numbered chunks and the optional index return an error before any files are written. Filesystem errors can still leave partial output.

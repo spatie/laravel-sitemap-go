@@ -28,4 +28,4 @@ for _, post := range posts {
 }
 ```
 
-This way you can add all your pages without crawling them. Models are ordinary Go types, including Laravel models. There is no fixed package model or class-name setting to replace. Return multiple tags for translations or nil to exclude the model. Fetch records using your application's own queries and pass them here.
+This way you can add all your pages without crawling them. Return multiple tags for translations or nil to exclude a model.

@@ -18,7 +18,7 @@ err := sitemap.NewGenerator("https://example.com").
     WriteToFile(ctx, sitemapPath)
 ```
 
-Import `github.com/spatie/crawler-go` as `crawler`. The response includes the requested URL, final redirected URL, status, headers and body. Only successful HTTP responses reach this callback. The tag uses the requested URL. Return an edited tag or several tags to customize the output. Callbacks run serially, even with concurrent requests.
+Import `github.com/spatie/crawler-go` as `crawler`. Return an edited tag or several tags to customize the output.
 
 Excluding a tag does not prevent the crawler from discovering links on that page.
 
@@ -35,4 +35,4 @@ err := sitemap.NewGenerator("https://example.com").
     WriteToFile(ctx, sitemapPath)
 ```
 
-Import `net/url` and `strings` for this example. All allowed pages will be crawled except the contact page. Links present only on that page won't be discovered. The filter is combined with either the default same-host profile or your custom profile.
+Import `net/url` and `strings` for this example. Links present only on excluded pages won't be discovered.

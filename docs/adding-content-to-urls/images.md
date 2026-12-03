@@ -17,5 +17,3 @@ document := sitemap.NewSitemap("https://example.com").Add(
 )
 err := document.WriteToFile(ctx, sitemapPath)
 ```
-
-Empty optional fields are omitted. The image URL is resolved using the document's base URL. Caption, title, location and license preserve the PHP API, even where Google's current guidance no longer uses every field.

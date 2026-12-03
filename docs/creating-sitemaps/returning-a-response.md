@@ -16,4 +16,4 @@ func SitemapIndex(r *web.Request) *web.Response {
 }
 ```
 
-This returns an XML response with the correct `text/xml` content type. Invalid XML input returns Laravel's error response through `web.Fail`. Responses always render a single document, even if count-based splitting is enabled. Only file and disk writes split output.
+This returns an XML response with the correct `text/xml` content type. To split large sitemaps, write them to files or a disk instead.

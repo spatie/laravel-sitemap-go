@@ -26,7 +26,7 @@ func Options() laravel.Options {
 }
 ```
 
-This package uses Laravel Go `go.laravel.com v0.1.0` and the released `github.com/spatie/crawler-go` module. Installing the module alone does not register the Laravel package.
+This package requires Laravel Go `go.laravel.com v0.1.0`.
 
 ## Configuration
 
@@ -39,8 +39,6 @@ sitemap.New(func(cfg *sitemap.Config) {
 })
 ```
 
-`SITEMAP_BASE_URL` defaults to the application's `APP_URL`. `SITEMAP_PUBLIC_DIRECTORY` defaults to its public directory. `sitemap.From(ctx).Sitemap()`, `.Index()` and `.Generator(url)` create fresh instances, never shared mutable documents.
+`SITEMAP_BASE_URL` defaults to the application's `APP_URL`. `SITEMAP_PUBLIC_DIRECTORY` defaults to its public directory.
 
 Set `Config.ConfigureCrawler` to configure the underlying HTTP client, profile or JavaScript renderer for every application generator. Set `Config.Renderer` to replace XML rendering, the equivalent of overriding the PHP package's views. The default `XMLRenderer` remains available to embed or delegate to.
-
-Laravel Go v0.1.0 does not override the first registered service by appending another service of the same type. Use these explicit configuration callbacks instead. Registration is repeatable across isolated test applications.

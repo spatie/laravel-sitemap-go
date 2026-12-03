@@ -14,19 +14,23 @@ func generateSitemap(ctx context.Context, path string) error {
 You can also create your sitemap manually:
 
 ```go
-return sitemap.NewSitemap("https://example.com").Add(
-    sitemap.NewURL("/home").SetLastModificationDate(time.Now().AddDate(0, 0, -1)),
-).WriteToFile(ctx, path)
+func manualSitemap(ctx context.Context, path string) error {
+    return sitemap.NewSitemap("https://example.com").Add(
+        sitemap.NewURL("/home").SetLastModificationDate(time.Now().AddDate(0, 0, -1)),
+    ).WriteToFile(ctx, path)
+}
 ```
 
 Or you can have the best of both worlds by generating a sitemap and then adding more links to it:
 
 ```go
-document, err := sitemap.NewGenerator("https://example.com").GetSitemap(ctx)
-if err != nil {
-    return err
+func sitemapWithExtraLinks(ctx context.Context, path string) error {
+    document, err := sitemap.NewGenerator("https://example.com").GetSitemap(ctx)
+    if err != nil {
+        return err
+    }
+    return document.AddURLs("/extra-page").WriteToFile(ctx, path)
 }
-return document.AddURLs("/extra-page").WriteToFile(ctx, path)
 ```
 
 You can also add your models directly by implementing the `Sitemapable` interface. Models return a slice of URL tags so one model can emit several translations or return nil to exclude itself.

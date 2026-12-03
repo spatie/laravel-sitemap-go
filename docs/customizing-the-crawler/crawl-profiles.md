@@ -31,4 +31,4 @@ pkg := sitemap.New(func(cfg *sitemap.Config) {
 })
 ```
 
-Import `net/url` for URL parsing and `github.com/spatie/crawler-go` as `crawler` for configuration. `crawler.ProfileFunc` adapts a function. The default profile accepts the seed's hostname, ignoring ports, and excludes other hosts. Replacing it allows you to change that scope. `ShouldCrawl` still applies to custom profiles in Go, unlike PHP profiles without a callback method. Robots rules apply independently of the profile.
+Import `net/url` for URL parsing and `github.com/spatie/crawler-go` as `crawler` for configuration. Unlike PHP, `ShouldCrawl` also works with every custom profile in Go.

@@ -6,9 +6,10 @@ weight: 3
 You can create a sitemap index:
 
 ```go
-index := sitemap.NewIndex("https://example.com").
-    AddURLs(ctx, "/pages_sitemap.xml", "/posts_sitemap.xml")
-err := index.WriteToFile(ctx, sitemapIndexPath)
+func writeIndex(ctx context.Context, path string) error {
+    return sitemap.NewIndex("https://example.com").
+        AddURLs(ctx, "/pages_sitemap.xml", "/posts_sitemap.xml").WriteToFile(ctx, path)
+}
 ```
 
 You can pass an `Entry` to manually set its modification date:
@@ -18,7 +19,7 @@ index.Add(sitemap.NewEntry("/archive.xml", modifiedAt))
 index.Add(&sitemap.Entry{Loc: "/undated.xml"})
 ```
 
-`AddURLs` dates entries using the index's clock. Standalone indexes use system time. Indexes created with `sitemap.From(ctx).Index()` use Laravel's application clock, including frozen test time. An explicit nil `LastModificationDate` omits the date.
+`AddURLs` uses the current time for the modification date. Indexes created with `sitemap.From(ctx).Index()` use Laravel's application clock.
 
 You can check if the index contains a specific sitemap and retrieve it:
 
@@ -27,7 +28,7 @@ exists := index.HasSitemap("/pages_sitemap.xml")
 entry := index.GetSitemap("/pages_sitemap.xml")
 ```
 
-`GetSitemap` returns nil for a missing entry. Unlike URL sets, indexes preserve duplicate entries.
+`GetSitemap` returns nil when the sitemap is not in the index.
 
 The generated sitemap index will look similar to this:
 

@@ -23,4 +23,4 @@ func Schedule(ctx context.Context, s *schedule.Schedule) {
 }
 ```
 
-Use your application's own job if generation needs to run on a queue. The package does not ship a job type or dictate its model, queue or retry policy. Register the job with Laravel and schedule that job instead of the function. Follow Laravel's scheduler deployment instructions to run `schedule:run` every minute.
+Follow Laravel Go's scheduler deployment instructions to run `schedule:run` every minute.

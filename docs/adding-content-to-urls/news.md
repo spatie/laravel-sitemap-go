@@ -32,5 +32,3 @@ news := sitemap.News{
 }
 document.Add(sitemap.NewURL("/news-article").AddNews(news))
 ```
-
-Times retain their UTC offset and render as RFC 3339 with second precision. Option names are validated and option values are escaped text. These options preserve the PHP API, even where current search-engine guidance has changed.

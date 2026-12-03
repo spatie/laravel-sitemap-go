@@ -66,13 +66,7 @@ func Sitemap(r *web.Request) *web.Response {
 }
 ```
 
-The examples import `github.com/spatie/laravel-sitemap-go` as `sitemap`. `ctx` is a `context.Context`. In Laravel handlers, pass the request instead. Each service call creates a fresh document or generator. Configuration callbacks override environment defaults.
-
-Crawler profiles, HTTP clients, JavaScript renderers, output renderers and storage adapters are replaceable. Models implement `ToSitemapTags() []*sitemap.URL`. The package defines no fixed model or job class. Laravel Go controls file visibility through the disk or bucket policy rather than PHP's per-file boolean.
-
-XML text is escaped and invalid XML characters, unsafe option names and missing video locations return errors. Documents render before file writes begin, but filesystem failures can still leave partial output. Crawls honor context cancellation and robots rules by default. Only crawl sites you are authorized to access, as configured HTTP clients and browser renderers may reach private networks.
-
-Crawler requests preserve query encoding and order unless you configure query defaults. When including subdomains through a custom crawl profile, `www` is included too.
+The examples import `github.com/spatie/laravel-sitemap-go` as `sitemap`. In Laravel handlers, pass the request as the context.
 
 See the [documentation](https://spatie.be/docs/laravel-sitemap-go/v1/introduction).
 

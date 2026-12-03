@@ -20,7 +20,7 @@ document := sitemap.NewSitemap("https://example.com").Add(
 err := document.WriteToFile(ctx, sitemapPath)
 ```
 
-At least one of `ContentLoc` and `PlayerLoc` is required. The renderer returns an error if both are empty. Video locations are preserved exactly, so provide absolute URLs.
+Provide at least one of `ContentLoc` and `PlayerLoc`. Use absolute URLs for video locations.
 
 If you want to pass optional parameters like `family_friendly`, `live`, `platform`, or tags:
 
@@ -37,5 +37,3 @@ video := sitemap.Video{
 }
 document.Add(sitemap.NewURL("/recipe").AddVideo(video))
 ```
-
-Options render in sorted name order. Names must be XML local names without a namespace prefix. Values are escaped as text. Only the first 32 video tags are rendered.
