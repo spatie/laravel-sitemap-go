@@ -4,16 +4,18 @@ import (
 	"context"
 	"time"
 
+	"github.com/spatie/crawler-go"
 	laravel "go.laravel.com"
 	"go.laravel.com/date"
 )
 
 // Config contains application-scoped defaults. Explicit callbacks override environment values.
 type Config struct {
-	BaseURL         string
-	PublicDirectory string
-	Renderer        Renderer
-	Clock           func(context.Context) time.Time
+	BaseURL          string
+	PublicDirectory  string
+	Renderer         Renderer
+	Clock            func(context.Context) time.Time
+	ConfigureCrawler func(*crawler.Config)
 }
 
 type Package struct{ configure []func(*Config) }
@@ -54,6 +56,12 @@ func (service *Service) Index() *Index {
 	i.Renderer = service.config.Renderer
 	i.Clock = service.config.Clock
 	return i
+}
+
+func (service *Service) Generator(url string) *Generator {
+	g := NewGenerator(url)
+	g.config = service.config
+	return g
 }
 
 var _ laravel.Package = (*Package)(nil)
