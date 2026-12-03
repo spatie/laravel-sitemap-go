@@ -1,6 +1,6 @@
 ---
 title: v1
-slogan: {{description_quoted}}
-githubUrl: https://github.com/{{owner}}/{{repository}}
+slogan: "Create and generate sitemaps with ease"
+githubUrl: https://github.com/spatie/laravel-sitemap-go
 branch: main
 ---
