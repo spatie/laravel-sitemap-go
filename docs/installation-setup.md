@@ -6,7 +6,7 @@ weight: 2
 You can install the package with Go 1.27 or newer:
 
 ```sh
-go get github.com/spatie/laravel-sitemap-go@v0.1.2
+go get github.com/spatie/laravel-sitemap-go@v0.1.3
 ```
 
 ## Registering the package
@@ -26,7 +26,7 @@ func Options() laravel.Options {
 }
 ```
 
-This package requires Laravel Go `go.laravel.com v0.1.0`.
+This package requires Laravel Go `go.laravel.com v0.4.0`.
 
 ## Configuration
 
