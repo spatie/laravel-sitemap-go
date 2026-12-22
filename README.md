@@ -38,7 +38,7 @@ We highly appreciate you sending us a postcard from your hometown, mentioning wh
 Requires Go 1.27 or newer:
 
 ```sh
-go get github.com/spatie/laravel-sitemap-go@v0.1.3
+go get github.com/spatie/laravel-sitemap-go@v0.1.4
 ```
 
 Manual constructors and crawls work without booting Laravel. For application-scoped defaults and Laravel's test clock, install the package explicitly in `bootstrap/app.go`:
@@ -56,7 +56,7 @@ func Options() laravel.Options {
 }
 ```
 
-This package requires Laravel Go `go.laravel.com v0.4.0`.
+This package requires Laravel Go `go.laravel.com v0.5.0`.
 
 ## Usage
 
